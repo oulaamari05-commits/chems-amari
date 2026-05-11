@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chems El Oula Amari — Network Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;400;500;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --pu:#7c3aed;
+  --pu2:#9333ea;
+  --pu3:#a855f7;
+  --pu4:#c084fc;
+  --pu5:#e9d5ff;
+  --bg:#07050e;
+  --bg2:#0e0a1c;
+  --surface:rgba(255,255,255,0.03);
+  --border:rgba(168,85,247,0.15);
+  --text:#f8f4ff;
+  --sub:#b39ddb;
+  --glow:rgba(124,58,237,0.5);
+  --r:20px;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Bricolage Grotesque',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* NOISE TEXTURE */
+body::before{
+  content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* CURSOR */
+#c{width:10px;height:10px;background:var(--pu4);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform .1s,background .2s;}
+#cr{width:44px;height:44px;border:1.5px solid rgba(168,85,247,.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:transform .35s cubic-bezier(.23,1,.32,1),width .25s,height .25s,border-color .2s;}
+body:has(a:hover,button:hover) #cr{width:64px;height:64px;border-color:var(--pu3);}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 48px;height:70px;
+  border-bottom:1px solid rgba(168,85,247,.08);
+  background:rgba(7,5,14,.8);
+  backdrop-filter:blur(20px);
+}
+.nl{
+  font-size:17px;font-weight:800;text-decoration:none;
+  background:linear-gradient(90deg,#fff,var(--pu4));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:-.02em;
+}
+.nr{display:flex;align-items:center;gap:6px;}
+.ni{color:var(--sub);text-decoration:none;font-size:13px;font-weight:500;padding:9px 18px;border-radius:10px;transition:background .2s,color .2s;}
+.ni:hover{background:rgba(168,85,247,.1);color:var(--pu4);}
+.nc{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--pu);color:#fff;
+  padding:10px 22px;border-radius:12px;
+  text-decoration:none;font-size:13px;font-weight:700;
+  box-shadow:0 0 30px rgba(124,58,237,.4);
+  transition:transform .2s,box-shadow .2s;
+}
+.nc:hover{transform:translateY(-2px);box-shadow:0 4px 40px rgba(124,58,237,.6);}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:70px 48px 0;position:relative;overflow:hidden;
+}
+
+/* big decorative text bg */
+.hero-bg-text{
+  position:absolute;bottom:-40px;left:-20px;right:-20px;
+  font-size:clamp(120px,20vw,260px);font-weight:800;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(168,85,247,.06);
+  line-height:1;user-select:none;pointer-events:none;
+  letter-spacing:-.04em;white-space:nowrap;
+  animation:fadeUp 1s .1s ease both;
+}
+
+.hero-content{position:relative;z-index:2;max-width:900px;}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--pu4);font-weight:600;margin-bottom:28px;
+  animation:fadeUp .7s .15s ease both;
+}
+.dot-pulse{width:7px;height:7px;background:var(--pu3);border-radius:50%;animation:pulse 2s infinite;}
+
+h1.name{
+  font-size:clamp(56px,10vw,130px);
+  font-weight:800;line-height:.95;
+  letter-spacing:-.04em;margin-bottom:24px;
+  animation:fadeUp .7s .25s ease both;
+}
+h1.name .w1{
+  display:block;
+  background:linear-gradient(105deg,#fff 0%,var(--pu5) 50%,var(--pu4) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+h1.name .w2{
+  display:block;font-weight:300;
+  color:rgba(255,255,255,.25);
+  -webkit-text-stroke:1px rgba(168,85,247,.4);
+}
+
+.hero-tags{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px;
+  animation:fadeUp .7s .35s ease both;
+}
+.htag{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(124,58,237,.1);
+  border:1px solid rgba(124,58,237,.25);
+  padding:9px 18px;border-radius:10px;
+  font-size:13px;font-weight:600;color:var(--pu4);
+  transition:background .2s,transform .2s;
+}
+.htag:hover{background:rgba(124,58,237,.2);transform:translateY(-2px);}
+.htag i{font-size:13px;color:var(--pu3);}
+
+.hero-desc{
+  max-width:500px;font-size:16px;line-height:1.75;
+  color:var(--sub);margin-bottom:44px;
+  animation:fadeUp .7s .45s ease both;
+}
+
+.hero-actions{
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation:fadeUp .7s .55s ease both;
+}
+.btn-hero{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--pu),var(--pu2));
+  color:#fff;padding:18px 40px;border-radius:14px;
+  text-decoration:none;font-weight:700;font-size:15px;
+  box-shadow:0 6px 40px var(--glow);
+  transition:transform .25s,box-shadow .25s;letter-spacing:-.01em;
+}
+.btn-hero:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 10px 60px var(--glow);}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;
+  background:transparent;border:1px solid rgba(168,85,247,.3);
+  color:var(--pu4);padding:18px 40px;border-radius:14px;
+  text-decoration:none;font-weight:600;font-size:15px;
+  transition:background .2s,transform .2s,border-color .2s;
+}
+.btn-ghost:hover{background:rgba(124,58,237,.1);border-color:var(--pu3);transform:translateY(-3px);}
+
+/* HERO RIGHT — floating card */
+.hero-card{
+  position:absolute;right:48px;top:50%;transform:translateY(-50%);
+  width:280px;z-index:2;
+  animation:fadeUp .8s .6s ease both;
+}
+.hcard-inner{
+  background:rgba(14,10,28,.9);
+  border:1px solid rgba(168,85,247,.2);
+  border-radius:24px;padding:28px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 32px 80px rgba(0,0,0,.5),0 0 0 1px rgba(168,85,247,.05);
+}
+.hcard-avatar{
+  width:72px;height:72px;border-radius:20px;margin-bottom:18px;
+  background:linear-gradient(135deg,var(--pu),var(--pu2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  box-shadow:0 8px 28px rgba(124,58,237,.4);
+}
+.hcard-name{font-weight:800;font-size:16px;margin-bottom:4px;}
+.hcard-title{font-size:12px;color:var(--sub);margin-bottom:20px;}
+.hcard-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.hcs{background:rgba(255,255,255,.03);border:1px solid rgba(168,85,247,.1);border-radius:12px;padding:12px;text-align:center;}
+.hcs-n{font-size:20px;font-weight:800;background:linear-gradient(135deg,var(--pu3),var(--pu4));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hcs-l{font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+.hcard-avail{
+  margin-top:16px;display:flex;align-items:center;gap:8px;
+  background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);
+  border-radius:10px;padding:10px 14px;font-size:12px;color:#86efac;
+}
+.avail-dot{width:7px;height:7px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite;}
+
+/* ── DIAGONAL SECTION BREAK ── */
+.diagonal{
+  height:80px;position:relative;z-index:1;overflow:hidden;
+}
+.diagonal::before{
+  content:'';position:absolute;inset:0;
+  background:var(--bg2);
+  clip-path:polygon(0 40%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* SECTIONS */
+.sec{position:relative;z-index:1;}
+.si{max-width:1160px;margin:0 auto;padding:100px 48px;}
+
+.stag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--pu4);font-weight:700;margin-bottom:14px;
+}
+.stag i{font-size:10px;}
+.sh{
+  font-size:clamp(36px,5vw,58px);font-weight:800;
+  letter-spacing:-.03em;line-height:1.05;margin-bottom:60px;
+}
+.sh em{font-style:normal;background:linear-gradient(90deg,var(--pu3),var(--pu4));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+/* CERT CARDS */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+
+.ccard{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;padding:28px;
+  position:relative;overflow:hidden;
+  transition:transform .4s cubic-bezier(.23,1,.32,1),border-color .3s,box-shadow .3s;
+  cursor:default;
+}
+.ccard::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 0% 0%,rgba(124,58,237,.08),transparent 60%);
+  opacity:0;transition:opacity .3s;
+}
+.ccard:hover{transform:translateY(-8px) scale(1.01);border-color:rgba(168,85,247,.4);box-shadow:0 24px 64px rgba(124,58,237,.2);}
+.ccard:hover::before{opacity:1;}
+
+.ccard-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+.cicon{
+  width:54px;height:54px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  background:linear-gradient(135deg,var(--pu),var(--pu2));
+  box-shadow:0 8px 24px rgba(124,58,237,.35);
+  flex-shrink:0;
+}
+.cbadge{
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--pu4);background:rgba(124,58,237,.12);
+  border:1px solid rgba(124,58,237,.2);
+  padding:5px 12px;border-radius:100px;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.cname{font-size:17px;font-weight:800;margin-bottom:6px;letter-spacing:-.01em;}
+.csub{font-size:13px;color:var(--sub);line-height:1.5;}
+
+/* SKILLS */
+.skills-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start;}
+
+.skill-bar-item{margin-bottom:20px;}
+.sbh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.sbl{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;}
+.sbl i{color:var(--pu3);width:18px;text-align:center;font-size:14px;}
+.sbp{font-size:13px;color:var(--pu4);font-weight:700;}
+.sbtrack{height:5px;background:rgba(168,85,247,.08);border-radius:100px;overflow:hidden;}
+.sbfill{height:100%;width:0;border-radius:100px;background:linear-gradient(90deg,var(--pu),var(--pu3));transition:width 1.5s cubic-bezier(.23,1,.32,1);box-shadow:0 0 10px rgba(168,85,247,.4);}
+
+.tags-section h3{font-size:16px;font-weight:700;color:var(--pu4);margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.tcloud{display:flex;flex-wrap:wrap;gap:8px;}
+.ttag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(124,58,237,.07);
+  border:1px solid rgba(124,58,237,.18);
+  padding:8px 15px;border-radius:9px;
+  font-size:12px;font-weight:600;color:var(--pu4);
+  transition:background .2s,transform .2s,border-color .2s;
+}
+.ttag:hover{background:rgba(124,58,237,.2);transform:translateY(-2px);border-color:var(--pu3);}
+.ttag i{color:var(--pu3);}
+
+/* LANGUAGES - horizontal scroll style */
+.lang-strip{display:flex;gap:12px;flex-wrap:wrap;margin-top:60px;}
+.lcard{
+  flex:1;min-width:150px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:24px 18px;text-align:center;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.lcard:hover{transform:translateY(-6px);border-color:rgba(168,85,247,.4);box-shadow:0 16px 40px rgba(124,58,237,.15);}
+.lflag{font-size:40px;margin-bottom:12px;display:block;}
+.lname{font-size:14px;font-weight:700;margin-bottom:3px;}
+.llevel{font-size:11px;color:var(--sub);}
+.lstars{display:flex;justify-content:center;gap:3px;margin-top:10px;}
+.s{font-size:11px;color:rgba(168,85,247,.2);}
+.s.on{color:var(--pu3);filter:drop-shadow(0 0 4px var(--pu));}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;}
+.contact-big{
+  font-size:clamp(48px,7vw,88px);font-weight:800;
+  line-height:.95;letter-spacing:-.04em;
+}
+.contact-big .dim{color:rgba(255,255,255,.12);font-weight:300;}
+.contact-big .bright{background:linear-gradient(135deg,#fff,var(--pu4));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+.clinks{display:flex;flex-direction:column;gap:12px;}
+.clink{
+  display:flex;align-items:center;gap:18px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:20px 24px;
+  text-decoration:none;color:var(--text);
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.clink:hover{transform:translateX(8px);border-color:rgba(168,85,247,.4);box-shadow:0 8px 32px rgba(124,58,237,.15);}
+.clico{
+  width:50px;height:50px;border-radius:14px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  background:linear-gradient(135deg,var(--pu),var(--pu2));
+  box-shadow:0 6px 20px rgba(124,58,237,.3);
+}
+.clabel{font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px;}
+.cval{font-size:14px;font-weight:600;}
+.clarr{margin-left:auto;color:var(--pu4);font-size:16px;opacity:.6;transition:transform .3s,opacity .3s;}
+.clink:hover .clarr{transform:translate(4px,-4px);opacity:1;}
+
+/* FOOTER */
+footer{
+  position:relative;z-index:1;
+  padding:60px 48px 40px;
+  border-top:1px solid rgba(168,85,247,.08);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;
+}
+.fn{
+  font-size:22px;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(90deg,var(--pu3),var(--pu4));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.fmeta{font-size:12px;color:rgba(179,157,219,.4);margin-top:4px;}
+.fsocials{display:flex;gap:10px;}
+.fso{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--sub);font-size:16px;text-decoration:none;
+  transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+.fso:hover{background:rgba(124,58,237,.15);color:var(--pu4);border-color:rgba(168,85,247,.35);transform:translateY(-3px);}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease;}
+.rv.on{opacity:1;transform:none;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:none;}}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(168,85,247,.4);}50%{opacity:.7;box-shadow:0 0 0 6px rgba(168,85,247,0);}}
+
+/* BG GLOW BLOBS */
+.g1{position:fixed;width:700px;height:700px;top:-200px;right:-200px;background:radial-gradient(circle,rgba(124,58,237,.12),transparent 70%);pointer-events:none;z-index:0;border-radius:50%;}
+.g2{position:fixed;width:500px;height:500px;bottom:0;left:-150px;background:radial-gradient(circle,rgba(147,51,234,.1),transparent 70%);pointer-events:none;z-index:0;border-radius:50%;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-card{display:none;}
+  .cgrid{grid-template-columns:repeat(2,1fr);}
+  .skills-layout{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .ni{display:none;}
+  .hero{padding:70px 20px 0;}
+  .si{padding:70px 20px;}
+  footer{padding:40px 20px;}
+  .cgrid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="g1"></div>
+<div class="g2"></div>
+
+<!-- CURSOR -->
+<div id="c"></div>
+<div id="cr"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nl"><i class="fas fa-network-wired"></i> &nbsp;Chems El Oula</a>
+  <div class="nr">
+    <a href="#certs" class="ni">Diplômes</a>
+    <a href="#skills" class="ni">Skills</a>
+    <a href="#contact" class="ni">Contact</a>
+    <a href="mailto:chemseloulaamari@gmail.com" class="nc"><i class="fas fa-paper-plane"></i> M'écrire</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="top">
+  <div class="hero-bg-text">NETWORK</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><div class="dot-pulse"></div> Ingénieure Réseaux · Algérie · 24 ans</div>
+    <h1 class="name">
+      <span class="w1">Chems El Oula</span>
+      <span class="w2">Amari</span>
+    </h1>
+    <div class="hero-tags">
+      <span class="htag"><i class="fab fa-cisco"></i> CCNA 5</span>
+      <span class="htag"><i class="fas fa-shield-halved"></i> Network Security</span>
+      <span class="htag"><i class="fas fa-server"></i> Network Admin</span>
+      <span class="htag"><i class="fas fa-graduation-cap"></i> Bachelor's</span>
+    </div>
+    <p class="hero-desc">Spécialiste en gestion des réseaux informatiques, certifiée Cisco et Network Security. Diplômée en Algérie et au Canada. Polyglotte passionnée par les technologies réseau et la cybersécurité.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-hero"><i class="fas fa-paper-plane"></i> Me contacter</a>
+      <a href="#certs" class="btn-ghost"><i class="fas fa-certificate"></i> Voir mes diplômes</a>
+    </div>
+  </div>
+
+  <!-- Floating profile card -->
+  <div class="hero-card">
+    <div class="hcard-inner">
+      <div class="hcard-avatar"><i class="fas fa-user"></i></div>
+      <div class="hcard-name">Chems El Oula</div>
+      <div class="hcard-title">Network Engineer · Algérie</div>
+      <div class="hcard-stats">
+        <div class="hcs"><div class="hcs-n">6</div><div class="hcs-l">Certifs</div></div>
+        <div class="hcs"><div class="hcs-n">5</div><div class="hcs-l">Langues</div></div>
+        <div class="hcs"><div class="hcs-n">2</div><div class="hcs-l">Pays</div></div>
+        <div class="hcs"><div class="hcs-n">∞</div><div class="hcs-l">Passion</div></div>
+      </div>
+      <div class="hcard-avail"><div class="avail-dot"></div> Disponible · Open to work</div>
+    </div>
+  </div>
+</section>
+
+<div class="diagonal"></div>
+
+<!-- ══ CERTIFICATIONS ══ -->
+<section class="sec" id="certs" style="background:var(--bg2)">
+  <div class="si">
+    <div class="stag rv"><i class="fas fa-medal"></i> Formations &amp; Diplômes</div>
+    <h2 class="sh rv">Mes <em>Certifications</em></h2>
+    <div class="cgrid">
+      <div class="ccard rv">
+        <div class="ccard-top">
+          <div class="cicon"><i class="fas fa-network-wired"></i></div>
+          <span class="cbadge"><i class="fas fa-check"></i> Obtenu</span>
+        </div>
+        <div class="cname">Gestion des Réseaux</div>
+        <div class="csub">Diplôme national — Algérie 🇩🇿<br>Gestion des réseaux informatiques</div>
+      </div>
+      <div class="ccard rv" style="transition-delay:.07s">
+        <div class="ccard-top">
+          <div class="cicon">🍁</div>
+          <span class="cbadge"><i class="fas fa-check"></i> Obtenu</span>
+        </div>
+        <div class="cname">Diplôme International</div>
+        <div class="csub">Certification internationale — Canada 🇨🇦</div>
+      </div>
+      <div class="ccard rv" style="transition-delay:.14s">
+        <div class="ccard-top">
+          <div class="cicon"><i class="fab fa-cisco"></i></div>
+          <span class="cbadge"><i class="fas fa-shield-alt"></i> Cisco</span>
+        </div>
+        <div class="cname">CCNA 5</div>
+        <div class="csub">Cisco Certified Network Associate<br>Routing, Switching &amp; Wireless</div>
+      </div>
+      <div class="ccard rv" style="transition-delay:.21s">
+        <div class="ccard-top">
+          <div class="cicon"><i class="fas fa-shield-virus"></i></div>
+          <span class="cbadge"><i class="fas fa-lock"></i> Sécurité</span>
+        </div>
+        <div class="cname">Network Security</div>
+        <div class="csub">Sécurité des réseaux et protection des infrastructures IT</div>
+      </div>
+      <div class="ccard rv" style="transition-delay:.28s">
+        <div class="ccard-top">
+          <div class="cicon"><i class="fas fa-user-graduate"></i></div>
+          <span class="cbadge"><i class="fas fa-check"></i> Obtenu</span>
+        </div>
+        <div class="cname">Bachelor's Degree</div>
+        <div class="csub">Licence — Informatique &amp; Réseaux</div>
+      </div>
+      <div class="ccard rv" style="transition-delay:.35s">
+        <div class="ccard-top">
+          <div class="cicon"><i class="fas fa-language"></i></div>
+          <span class="cbadge"><i class="fas fa-star"></i> Certifié</span>
+        </div>
+        <div class="cname">Diplôme d'Anglais</div>
+        <div class="csub">Certificat officiel de langue anglaise 🇬🇧</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SKILLS ══ -->
+<section class="sec" id="skills">
+  <div class="si">
+    <div class="stag rv"><i class="fas fa-bolt"></i> Expertise</div>
+    <h2 class="sh rv">Compétences <em>Techniques</em></h2>
+    <div class="skills-layout">
+      <div>
+        <div class="skill-bar-item rv">
+          <div class="sbh"><span class="sbl"><i class="fab fa-cisco"></i>Cisco CCNA / IOS</span><span class="sbp">95%</span></div>
+          <div class="sbtrack"><div class="sbfill" data-w="95"></div></div>
+        </div>
+        <div class="skill-bar-item rv" style="transition-delay:.06s">
+          <div class="sbh"><span class="sbl"><i class="fas fa-shield-alt"></i>Network Security</span><span class="sbp">90%</span></div>
+          <div class="sbtrack"><div class="sbfill" data-w="90"></div></div>
+        </div>
+        <div class="skill-bar-item rv" style="transition-delay:.12s">
+          <div class="sbh"><span class="sbl"><i class="fas fa-route"></i>Routage &amp; Switching</span><span class="sbp">88%</span></div>
+          <div class="sbtrack"><div class="sbfill" data-w="88"></div></div>
+        </div>
+        <div class="skill-bar-item rv" style="transition-delay:.18s">
+          <div class="sbh"><span class="sbl"><i class="fas fa-fire"></i>Firewall &amp; VPN</span><span class="sbp">84%</span></div>
+          <div class="sbtrack"><div class="sbfill" data-w="84"></div></div>
+        </div>
+        <div class="skill-bar-item rv" style="transition-delay:.24s">
+          <div class="sbh"><span class="sbl"><i class="fas fa-terminal"></i>Linux / CLI</span><span class="sbp">80%</span></div>
+          <div class="sbtrack"><div class="sbfill" data-w="80"></div></div>
+        </div>
+        <div class="skill-bar-item rv" style="transition-delay:.30s">
+          <div class="sbh"><span class="sbl"><i class="fas fa-bug"></i>Troubleshooting</span><span class="sbp">92%</span></div>
+          <div class="sbtrack"><div class="sbfill" data-w="92"></div></div>
+        </div>
+      </div>
+      <div class="tags-section rv">
+        <h3><i class="fas fa-cubes" style="color:var(--pu3)"></i> Technologies &amp; Outils</h3>
+        <div class="tcloud">
+          <span class="ttag"><i class="fas fa-network-wired"></i>OSPF</span>
+          <span class="ttag"><i class="fas fa-exchange-alt"></i>BGP</span>
+          <span class="ttag"><i class="fas fa-sitemap"></i>VLAN</span>
+          <span class="ttag"><i class="fas fa-shield-alt"></i>ACL</span>
+          <span class="ttag"><i class="fas fa-lock"></i>IPSec</span>
+          <span class="ttag"><i class="fas fa-project-diagram"></i>STP</span>
+          <span class="ttag"><i class="fas fa-server"></i>DHCP</span>
+          <span class="ttag"><i class="fas fa-globe"></i>DNS</span>
+          <span class="ttag"><i class="fas fa-wifi"></i>Wi-Fi WPA3</span>
+          <span class="ttag"><i class="fas fa-bug"></i>Wireshark</span>
+          <span class="ttag"><i class="fas fa-desktop"></i>Packet Tracer</span>
+          <span class="ttag"><i class="fab fa-linux"></i>Linux</span>
+          <span class="ttag"><i class="fas fa-fire-extinguisher"></i>pfSense</span>
+          <span class="ttag"><i class="fas fa-eye"></i>Nmap</span>
+          <span class="ttag"><i class="fas fa-code-branch"></i>GNS3</span>
+          <span class="ttag"><i class="fas fa-cloud"></i>AWS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LANGUAGES -->
+    <div class="stag rv" style="margin-top:80px"><i class="fas fa-globe"></i> Langues maîtrisées</div>
+    <div class="lang-strip">
+      <div class="lcard rv">
+        <span class="lflag">🇩🇿</span>
+        <div class="lname">Arabe / Darija</div>
+        <div class="llevel">Maternelle</div>
+        <div class="lstars"><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span></div>
+      </div>
+      <div class="lcard rv" style="transition-delay:.08s">
+        <span class="lflag">🏔️</span>
+        <div class="lname">Kabyle</div>
+        <div class="llevel">Maternelle</div>
+        <div class="lstars"><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span></div>
+      </div>
+      <div class="lcard rv" style="transition-delay:.16s">
+        <span class="lflag">🇫🇷</span>
+        <div class="lname">Français</div>
+        <div class="llevel">Courant</div>
+        <div class="lstars"><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s fas fa-star"></span></div>
+      </div>
+      <div class="lcard rv" style="transition-delay:.24s">
+        <span class="lflag">🇬🇧</span>
+        <div class="lname">Anglais</div>
+        <div class="llevel">Certifié · Courant</div>
+        <div class="lstars"><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s fas fa-star"></span></div>
+      </div>
+      <div class="lcard rv" style="transition-delay:.32s">
+        <span class="lflag">🇰🇷</span>
+        <div class="lname">Coréen</div>
+        <div class="llevel">Intermédiaire</div>
+        <div class="lstars"><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s on fas fa-star"></span><span class="s fas fa-star"></span><span class="s fas fa-star"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="sec" id="contact" style="background:var(--bg2)">
+  <div class="si">
+    <div class="contact-grid">
+      <div>
+        <div class="stag rv"><i class="fas fa-satellite-dish"></i> Contact</div>
+        <h2 class="contact-big rv">
+          <span class="dim">Prête à</span><br>
+          <span class="bright">collaborer</span><br>
+          <span class="dim">avec vous.</span>
+        </h2>
+      </div>
+      <div class="clinks">
+        <a href="mailto:chemseloulaamari@gmail.com" class="clink rv">
+          <div class="clico"><i class="fas fa-envelope"></i></div>
+          <div><div class="clabel">Email</div><div class="cval">chemseloulaamari@gmail.com</div></div>
+          <i class="fas fa-arrow-up-right clarr"></i>
+        </a>
+        <a href="tel:+213557718653" class="clink rv" style="transition-delay:.1s">
+          <div class="clico"><i class="fas fa-phone"></i></div>
+          <div><div class="clabel">Téléphone</div><div class="cval">0557 71 86 53</div></div>
+          <i class="fas fa-arrow-up-right clarr"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/chems-el-oula-amari" target="_blank" class="clink rv" style="transition-delay:.2s">
+          <div class="clico"><i class="fab fa-linkedin-in"></i></div>
+          <div><div class="clabel">LinkedIn</div><div class="cval">Chems El Oula Amari</div></div>
+          <i class="fas fa-arrow-up-right clarr"></i>
+        </a>
+        <div class="clink rv" style="transition-delay:.3s;cursor:default">
+          <div class="clico" style="background:linear-gradient(135deg,#166534,#15803d)"><i class="fas fa-map-marker-alt"></i></div>
+          <div><div class="clabel">Localisation</div><div class="cval">Algérie 🇩🇿</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="fn">Chems El Oula Amari</div>
+    <div class="fmeta">CCNA · Network Security · Bachelor's · Algérie 🇩🇿 · 2025</div>
+  </div>
+  <div class="fsocials">
+    <a href="mailto:chemseloulaamari@gmail.com" class="fso"><i class="fas fa-envelope"></i></a>
+    <a href="tel:+213557718653" class="fso"><i class="fas fa-phone"></i></a>
+    <a href="https://www.linkedin.com/in/chems-el-oula-amari" target="_blank" class="fso"><i class="fab fa-linkedin-in"></i></a>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const C=document.getElementById('c'),CR=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  C.style.transform=`translate(${mx-5}px,${my-5}px)`;
+});
+(function loop(){
+  rx+=(mx-rx-22)*.1;ry+=(my-ry-22)*.1;
+  CR.style.transform=`translate(${rx}px,${ry}px)`;
+  requestAnimationFrame(loop);
+})();
+
+// Reveal + skill bars
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.classList.add('on');
+      en.target.querySelectorAll('.sbfill').forEach(f=>{
+        setTimeout(()=>f.style.width=f.dataset.w+'%',150);
+      });
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
